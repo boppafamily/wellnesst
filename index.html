@@ -289,4 +289,237 @@
         <ul class="tutorial-list">
           <li><strong>Pick your Nesst:</strong> Tap Calm, Creative, Connected, or Growing.</li>
           <li><strong>Draw from the well:</strong> Lower the bucket to bring up a pack, meditation, or family activity.</li>
-          <li><strong>Profiles for all ages:</strong> Adults, teens, and children each
+          <li><strong>Profiles for all ages:</strong> Adults, teens, and children each get a gentle space and Guide Family.</li>
+        </ul>
+        <label class="checkbox-row">
+          <input type="checkbox" id="dontShowTutorial" />
+          Do not show this again
+        </label>
+        <button class="btn-primary" onclick="finishTutorial()">Continue</button>
+      </div>
+    </section>
+
+    <!-- 2. Starter / Welcome Screen -->
+    <section id="screen-starter" class="screen">
+      <div class="card starter-wrap">
+        <svg viewBox="0 0 180 120" width="130" height="86" aria-hidden="true" style="margin-bottom: 8px;">
+          <rect x="44" y="42" width="9" height="50" rx="3" fill="#7A5B47"/>
+          <rect x="127" y="42" width="9" height="50" rx="3" fill="#7A5B47"/>
+          <path d="M22 50 Q90 4 158 50 Z" fill="#C9A86A" stroke="#7A5B47" stroke-width="2.5"/>
+          <path d="M36 44 Q90 14 144 44" fill="none" stroke="#8C6D46" stroke-width="2" stroke-linecap="round"/>
+          <rect x="48" y="84" width="84" height="28" rx="5" fill="#C8C4BC" stroke="#6B6861" stroke-width="2"/>
+          <ellipse cx="90" cy="84" rx="42" ry="9" fill="#8D9EA6" stroke="#6B6861" stroke-width="2"/>
+        </svg>
+        <h1 class="brand-title">WellNesst</h1>
+        <p class="brand-tagline">A Whole Family Wellness Toolkit</p>
+        <button class="btn-primary" onclick="enterApp()">Press to enter</button>
+      </div>
+    </section>
+
+    <!-- 3. Profile Screen -->
+    <section id="screen-profile" class="screen">
+      <div class="top-bar">
+        <span>Set up a profile</span>
+        <button class="btn-ghost" onclick="showScreen('screen-hub')">Skip for now</button>
+      </div>
+      <div class="card">
+        <h2 style="font-size: 1.4rem; margin-bottom: 14px;">Who's here today?</h2>
+        <div class="field">
+          <label for="profileName">First name</label>
+          <input id="profileName" type="text" placeholder="e.g. Sam" />
+        </div>
+        <div class="field">
+          <label for="profileAge">Age group</label>
+          <select id="profileAge">
+            <option value="Child">Child</option>
+            <option value="Teen">Teen</option>
+            <option value="Adult" selected>Adult</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="profileGuide">Guide Family</label>
+          <select id="profileGuide">
+            <option value="Woodland & Trees">Woodland &amp; Trees</option>
+            <option value="Bees & Meadows">Bees &amp; Meadows</option>
+            <option value="Rivers & Stones">Rivers &amp; Stones</option>
+            <option value="Birds & Skies">Birds &amp; Skies</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="saveProfile()">Save &amp; open Nesst Hub</button>
+      </div>
+    </section>
+
+    <!-- 4. Nesst Hub + Wishing Well -->
+    <section id="screen-hub" class="screen">
+      <div class="top-bar">
+        <span id="hubGreeting">Welcome to the Nesst</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-ghost" onclick="showScreen('screen-profile')">Profile</button>
+          <button class="btn-ghost" onclick="showScreen('screen-tutorial')">?</button>
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Choose a Nesst</h2>
+      <p style="font-size: 0.85rem; color: var(--muted);">Tap any tile to draw from the well.</p>
+
+      <div class="nesst-grid">
+        <button class="nesst-tile tile-calm" onclick="drawFromWell('The Calm Nesst')">
+          <h3>The Calm Nesst</h3>
+          <p>Meditation, sleep and regulation.</p>
+        </button>
+        <button class="nesst-tile tile-creative" onclick="drawFromWell('The Creative Nesst')">
+          <h3>The Creative Nesst</h3>
+          <p>Music, art and imagination.</p>
+        </button>
+        <button class="nesst-tile tile-connected" onclick="drawFromWell('The Connected Nesst')">
+          <h3>The Connected Nesst</h3>
+          <p>Family, friendships and relationships.</p>
+        </button>
+        <button class="nesst-tile tile-growing" onclick="drawFromWell('The Growing Nesst')">
+          <h3>The Growing Nesst</h3>
+          <p>Learning, confidence and self-discovery.</p>
+        </button>
+      </div>
+
+      <div class="wn-well-widget" aria-live="polite">
+        <div class="wn-well-stage" id="wnWellStage">
+          <svg viewBox="0 0 180 170" width="180" height="165" aria-hidden="true">
+            <rect x="40" y="54" width="10" height="68" rx="3" fill="#7A5B47"/>
+            <rect x="130" y="54" width="10" height="68" rx="3" fill="#7A5B47"/>
+            <rect x="34" y="42" width="112" height="8" rx="3" fill="#634837"/>
+            <path d="M22 60 Q90 6 158 60 Z" fill="#C9A86A" stroke="#7A5B47" stroke-width="2.5"/>
+            <path d="M36 52 Q90 18 144 52" fill="none" stroke="#8C6D46" stroke-width="2" stroke-linecap="round"/>
+            <g class="wn-bucket-group">
+              <line x1="90" y1="42" x2="90" y2="76" stroke="#8C7355" stroke-width="2.5"/>
+              <path d="M77 76 Q90 62 103 76" fill="none" stroke="#5E4636" stroke-width="2.5"/>
+              <polygon points="76,76 104,76 100,98 80,98" fill="#B6936B" stroke="#5E4636" stroke-width="2"/>
+              <line x1="78" y1="84" x2="102" y2="84" stroke="#5E4636" stroke-width="1.5"/>
+              <circle class="wn-drip" cx="84" cy="100" r="2.2" fill="#7FA6BE"/>
+              <circle class="wn-drip wn-drip-2" cx="95" cy="101" r="1.8" fill="#7FA6BE"/>
+            </g>
+            <rect x="44" y="106" width="92" height="44" rx="6" fill="#C8C4BC" stroke="#6B6861" stroke-width="2"/>
+            <ellipse cx="90" cy="106" rx="46" ry="11" fill="#8D9EA6" stroke="#6B6861" stroke-width="2"/>
+            <ellipse cx="90" cy="106" rx="38" ry="7" fill="#465A64"/>
+          </svg>
+        </div>
+        <div id="wnStatusText" style="font-size:0.88rem;font-weight:600;color:var(--muted);">Tap a Nesst above to draw from the well</div>
+        <div class="wn-token" id="wnToken"></div>
+        <div>
+          <label class="wn-sound-toggle">
+            <input type="checkbox" id="wnSoundToggle" />
+            Gentle creak &amp; drip sound
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STATE_KEY = 'wellnesst_state_v1';
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STATE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(patch) {
+      const next = { ...loadState(), ...patch };
+      localStorage.setItem(STATE_KEY, JSON.stringify(next));
+      return next;
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function finishTutorial() {
+      const hide = document.getElementById('dontShowTutorial').checked;
+      if (hide) saveState({ hideTutorial: true });
+      showScreen('screen-starter');
+    }
+
+    function enterApp() {
+      const state = loadState();
+      if (state.profile && state.profile.name) {
+        updateGreeting(state.profile);
+        showScreen('screen-hub');
+      } else {
+        showScreen('screen-profile');
+      }
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('profileName').value.trim() || 'Friend';
+      const age = document.getElementById('profileAge').value;
+      const guide = document.getElementById('profileGuide').value;
+      const profile = { name, age, guide };
+      saveState({ profile });
+      updateGreeting(profile);
+      showScreen('screen-hub');
+    }
+
+    function updateGreeting(profile) {
+      document.getElementById('hubGreeting').textContent = `${profile.name} · ${profile.guide}`;
+    }
+
+    function playWellSound() {
+      if (!document.getElementById('wnSoundToggle').checked) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const creak = ctx.createOscillator();
+        const creakGain = ctx.createGain();
+        creak.type = 'triangle';
+        creak.frequency.setValueAtTime(190, ctx.currentTime);
+        creak.frequency.exponentialRampToValueAtTime(125, ctx.currentTime + 0.25);
+        creakGain.gain.setValueAtTime(0.03, ctx.currentTime);
+        creakGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+        creak.connect(creakGain).connect(ctx.destination);
+        creak.start();
+        creak.stop(ctx.currentTime + 0.3);
+
+        const drip = ctx.createOscillator();
+        const dripGain = ctx.createGain();
+        drip.type = 'sine';
+        drip.frequency.setValueAtTime(620, ctx.currentTime + 0.72);
+        drip.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + 0.85);
+        dripGain.gain.setValueAtTime(0.0001, ctx.currentTime + 0.72);
+        dripGain.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 0.74);
+        dripGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.88);
+        drip.connect(dripGain).connect(ctx.destination);
+        drip.start(ctx.currentTime + 0.72);
+        drip.stop(ctx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    function drawFromWell(label) {
+      const stage = document.getElementById('wnWellStage');
+      const token = document.getElementById('wnToken');
+      const status = document.getElementById('wnStatusText');
+
+      stage.classList.remove('is-drawing');
+      token.classList.remove('is-visible');
+      void stage.offsetWidth;
+      stage.classList.add('is-drawing');
+      status.textContent = 'Drawing from the well…';
+      playWellSound();
+
+      setTimeout(() => {
+        token.textContent = label;
+        token.classList.add('is-visible');
+        status.textContent = 'Drawn from the well:';
+      }, 850);
+    }
+
+    // Boot
+    (function init() {
+      const state = loadState();
+      if (state.profile) updateGreeting(state.profile);
+      showScreen(state.hideTutorial ? 'screen-starter' : 'screen-tutorial');
+    })();
+  </script>
+</body>
+</html>
