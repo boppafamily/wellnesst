@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellNesst — A Whole Family Wellness Toolkit</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profiles.css">
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Hero Illustration & Interactive Profile Hotspots -->
+    <section class="well-stage" aria-label="Choose your family profile">
+      <img src="assets/images/wellnesst-hero.jpg" alt="WellNesst family wishing well" class="hero-image">
+
+      <!-- Clickable Profile Buttons positioned over the image -->
+      <button class="profile-badge badge-whole-nest" data-profile="whole-nest">
+        Whole Nest
+      </button>
+      <button class="profile-badge badge-nestling" data-profile="nestling">
+        Nestling
+      </button>
+      <button class="profile-badge badge-fledgeling" data-profile="fledgeling">
+        Fledgeling
+      </button>
+      <button class="profile-badge badge-nesters" data-profile="nesters">
+        Nesters
+      </button>
+    </section>
+
+    <!-- Selected Profile Feedback & Entry -->
+    <section class="intro-content">
+      <h1 class="brand-title">WellNesst</h1>
+      <p class="brand-subtitle">A Whole Family Wellness Toolkit</p>
+
+      <div id="profile-preview" class="profile-preview hidden">
+        <p id="profile-description"></p>
+      </div>
+
+      <p class="app-tagline"><em>The Boppa Family App</em></p>
+      <button id="enter-btn" class="primary-btn" disabled>
+        Select a Nest to Enter &rsaquo;
+      </button>
+      <p class="footer-note">Low-pressure tools, stories &amp; audio for all ages</p>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
